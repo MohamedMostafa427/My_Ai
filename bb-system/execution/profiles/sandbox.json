@@ -1,0 +1,32 @@
+{
+  "mode": "sandbox",
+  "confirmed": true,
+  "_confirm_note": "Sandbox/CTF/OSS only. Physically separate from live.json. Autonomy + the Strix backend are allowed HERE and nowhere else. The floor refuses to load this profile in a live run.",
+
+  "program": "LAB / CTF / OSS target (disposable)",
+  "platform": "local sandbox",
+
+  "scope": {
+    "in_scope": ["127.0.0.1", "localhost", "*.ctf.local", "*.lab.local"],
+    "_in_scope_note": "Replace with the specific lab/CTF/OSS allowlist per run. Keep it to disposable targets you own or that the CTF authorizes.",
+    "out_of_scope": ["<add your live engagement apexes here — hard-excluded as a second guard in lab mode>"]
+  },
+
+  "rules": {
+    "dos_prohibited": true,
+    "automated_abuse_prohibited": false,
+    "exfiltration_prohibited": false,
+    "real_data_prohibited": true,
+    "manual_low_volume": false,
+    "max_global_concurrency": 8,
+    "max_rps_global": 20,
+    "max_rps_per_host": 10,
+    "_rules_note": "Relaxed for a disposable lab. real_data_prohibited still true: never point sandbox mode at anything holding real user data. The live apexes are hard out_of_scope here as a second guard."
+  },
+
+  "test_accounts": [],
+  "autonomy": { "exploit_autonomous": true },
+  "strix_backend_allowed": true,
+  "run_dir": "execution/runs/sandbox",
+  "audit_log": "execution/runs/sandbox/audit.jsonl"
+}

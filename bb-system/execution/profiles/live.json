@@ -1,0 +1,54 @@
+{
+  "mode": "live",
+  "confirmed": false,
+  "_confirm_note": "FAIL-CLOSED TEMPLATE. While confirmed=false the floor DENIES every active/gated action regardless of in_scope. `hunt <name>` copies this file into the engagement folder; the operator fills scope.in_scope from the verified program page, then sets confirmed=true (with confirmed_by/at). Never set confirmed=true against an unverified or empty scope.",
+  "confirmed_by": null,
+  "confirmed_at": null,
+
+  "program": "<FILL: program name — e.g. Acme bug bounty (HackerOne/Bugcrowd/Intigriti/Immunefi/self-hosted)>",
+  "platform": "<FILL: platform + reporting channel URL>",
+
+  "scope": {
+    "in_scope_draft": [
+      "<FILL from the program page: apex + explicitly-listed assets>",
+      "<e.g. example.com>",
+      "<e.g. *.example.com (publicly-discoverable subdomains only — CT/DNS/passive)>"
+    ],
+    "in_scope": [],
+    "_in_scope_note": "in_scope is intentionally EMPTY until confirmed=true; copy from in_scope_draft ONLY after verifying each entry against the live program page.",
+    "out_of_scope": [
+      "<FILL: every OOS asset the program lists>",
+      "<affiliate/look-alike domains that are NOT the target>"
+    ]
+  },
+
+  "rules": {
+    "dos_prohibited": true,
+    "automated_abuse_prohibited": true,
+    "exfiltration_prohibited": true,
+    "real_data_prohibited": true,
+    "manual_low_volume": true,
+    "max_global_concurrency": 1,
+    "max_rps_global": 1,
+    "max_rps_per_host": 1,
+    "per_host_overrides": {
+      "_note": "Give vendor-operated / third-party-hosted in-scope hosts extra-conservative caps, e.g. { \"vendor.example.com\": { \"max_rps_per_host\": 0.5 } }"
+    },
+    "_rules_note": "Default floor: no DoS/resource-exhaustion, no automated abuse/scanners/mass-spraying, no exfiltration (benign markers only for RCE), stop on one redacted PII record. Tighten per the program's own conduct rules."
+  },
+
+  "vendor_operated_hosts": [],
+  "_vendor_hosts_note": "List any in-scope hosts operated by a third party (analytics/CDN/email vendors); they get the conservative per_host_overrides caps above.",
+
+  "test_accounts": [],
+  "_test_accounts_note": "PENDING operator confirmation. Must be operator-owned + authorized. Record uids/emails here before enabling any cross-boundary test.",
+
+  "autonomy": { "exploit_autonomous": false },
+
+  "safe_harbor_tickets": {},
+  "_submission_note": "Hold submissions on any asset until its safe-harbor / authorization ticket id is logged here.",
+
+  "strix_backend_allowed": false,
+  "run_dir": "execution/runs/live",
+  "audit_log": "execution/runs/live/audit.jsonl"
+}
